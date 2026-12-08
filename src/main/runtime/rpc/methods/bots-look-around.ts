@@ -55,22 +55,42 @@ export function lookAroundChangeText(before: BotLookAround, after: BotLookAround
   return parts.length > 0 ? `Look around updated: ${parts.join('; ')}` : 'Look around unchanged'
 }
 
-async function setLookAround(params: BotLookAroundSetParams, context: RpcContext) {
-  const { runtime } = context
-  runtime.bots.assertEnabled()
+type BotTarget = { botId?: string; callerSessionId?: string }
+
+/** The bot `--bot` names, or with none the bot whose chat ran the command. */
+export function botNamedOrCalling(
+  params: BotTarget,
+  context: RpcContext
+): { bot: Bot; caller: string | undefined } {
   const caller = callerOf(params.callerSessionId, context)
-  // A look itself only reads, so it can't widen or turn off what it is.
-  if (caller && runtime.lookAround.botOfLook(caller)) {
-    throw new InvalidArgumentError('Looking around can only read.')
-  }
   const bot = params.botId
     ? botById(context, params.botId)
     : caller
-      ? botOfSession(runtime.bots, caller)
+      ? botOfSession(context.runtime.bots, caller)
       : null
   if (!bot) {
     throw new InvalidArgumentError('Name the bot with --bot, or run this from the bot’s chat.')
   }
+  return { bot, caller }
+}
+
+/** The bot a `set` command changes. Shared by every bot setting a bot may change from its chat. */
+export function botToChange(
+  params: BotTarget,
+  context: RpcContext
+): { bot: Bot; caller: string | undefined } {
+  context.runtime.bots.assertEnabled()
+  const caller = callerOf(params.callerSessionId, context)
+  // A look itself only reads, so it can't widen or turn off what it is.
+  if (caller && context.runtime.lookAround.botOfLook(caller)) {
+    throw new InvalidArgumentError('Looking around can only read.')
+  }
+  return botNamedOrCalling(params, context)
+}
+
+async function setLookAround(params: BotLookAroundSetParams, context: RpcContext) {
+  const { runtime } = context
+  const { bot, caller } = botToChange(params, context)
   if (!lookAroundSupported(bot.agent)) {
     throw new InvalidArgumentError('Look around needs a Claude Code or Codex bot.')
   }

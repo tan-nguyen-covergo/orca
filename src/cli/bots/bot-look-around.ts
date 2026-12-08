@@ -6,7 +6,7 @@ import { callerChat } from '../automations/automation-caller-chat'
 import { callBots, findBot } from './bot'
 
 /** `--on` / `--off` style pairs; both at once is a mistake, not a choice. */
-function choice(
+export function choice(
   flags: Map<string, string | boolean>,
   yes: string,
   no: string

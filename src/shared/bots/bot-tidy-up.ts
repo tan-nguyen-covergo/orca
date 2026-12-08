@@ -92,7 +92,13 @@ export function tidyUpChangeCount(summary: BotTidyUpSummary): number {
 /** A bot's Tidy-up as Settings and the phone show it. */
 export const BotTidyUpViewSchema = lazyZodSchema(() =>
   z.object({
-    setting: z.object({ on: z.boolean(), every: z.enum(TIDY_UP_EVERY_CHOICES) }),
+    setting: z.object({
+      on: z.boolean(),
+      every: z.enum(TIDY_UP_EVERY_CHOICES),
+      since: z.number().optional()
+    }),
+    /** When the newest run started and, once it has, ended, changed something or not. */
+    lastRun: z.object({ startedAt: z.number(), endedAt: z.number().optional() }).optional(),
     /** The last tidy-up that changed something. */
     last: BotTidyUpSummarySchema.extend({ undone: z.boolean() }).nullable(),
     running: z.boolean(),

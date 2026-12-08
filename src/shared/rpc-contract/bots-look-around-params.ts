@@ -6,6 +6,7 @@ import {
   SUGGESTION_LIMITS
 } from '../bots/bot-look-around'
 import { OFFER_SOURCES } from '../bots/bot-connector-offer'
+import { TIDY_UP_EVERY_CHOICES } from '../bots/bot-tidy-up'
 import { OptionalString, requiredString } from './rpc-param-primitives'
 
 const text = (max: number, missing: string) => z.string().trim().min(1, missing).max(max)
@@ -93,6 +94,24 @@ export const BotRequestOutcomeParams = lazyZodSchema(() =>
 export const BotTidyUpAct = lazyZodSchema(() =>
   z.object({ botId: requiredString('Missing bot id') })
 )
+
+/** `orca bot tidy-up show`: a bot's Tidy memory, by id or, absent, the bot whose chat ran it. */
+export const BotTidyUpShow = lazyZodSchema(() =>
+  z.object({ botId: OptionalString, callerSessionId: OptionalString })
+)
+
+/** `orca bot tidy-up set`: turn a bot's Tidy memory on or off, or change how often it runs. */
+export const BotTidyUpSet = lazyZodSchema(() =>
+  z.object({
+    /** Absent: the bot whose chat ran the command. */
+    botId: OptionalString,
+    callerSessionId: OptionalString,
+    on: z.boolean().optional(),
+    every: z.enum(TIDY_UP_EVERY_CHOICES).optional()
+  })
+)
+
+export type BotTidyUpSetParams = z.infer<typeof BotTidyUpSet>
 
 /** Undo the tidy-up the owner reviewed, by its History row; a newer one is never undone in its place. */
 export const BotTidyUpUndo = lazyZodSchema(() =>
