@@ -104,6 +104,8 @@ export const MOBILE_BOT_RPC_METHODS = [
   'bots.takeOver',
   'bots.tidyUp.get',
   'bots.tidyUp.now',
+  'bots.tidyUp.set',
+  'bots.tidyUp.show',
   'bots.tidyUp.undo',
   'bots.tools.add',
   'bots.tools.cancelProblems',

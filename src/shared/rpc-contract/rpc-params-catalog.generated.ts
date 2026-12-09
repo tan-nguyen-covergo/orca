@@ -219,6 +219,8 @@ import {
   BotSuggest,
   BotSuggestionAct,
   BotTidyUpAct,
+  BotTidyUpSet,
+  BotTidyUpShow,
   BotTidyUpUndo,
   BotUpNextSeen
 } from './bots-look-around-params'
@@ -1423,6 +1425,8 @@ export const RPC_PARAMS_BY_METHOD = {
   'bots.templates.suggest': null,
   'bots.tidyUp.get': BotTidyUpAct,
   'bots.tidyUp.now': BotTidyUpAct,
+  'bots.tidyUp.set': BotTidyUpSet,
+  'bots.tidyUp.show': BotTidyUpShow,
   'bots.tidyUp.undo': BotTidyUpUndo,
   'bots.tools.add': BotToolAdd,
   'bots.tools.cancelProblems': BotToolsList,

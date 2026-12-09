@@ -251,5 +251,24 @@ export const BOT_COMMAND_SPECS: CommandSpec[] = [
       'Run from a bot’s chat it changes that bot; the chat shows what changed.',
       '--focus "" clears it, so the bot looks for anything waiting on its owner.'
     ]
+  },
+  {
+    path: ['bot', 'tidy-up', 'show'],
+    hidden: true,
+    summary: 'Show whether a bot tidies its memory, how often, since when, and its last run',
+    usage: 'orca bot tidy-up show [--bot <name>] [--json]',
+    allowedFlags: [...GLOBAL_FLAGS, 'bot'],
+    notes: ['Run from a bot’s chat it shows that bot.']
+  },
+  {
+    path: ['bot', 'tidy-up', 'set'],
+    hidden: true,
+    summary: 'Turn a bot’s Tidy memory on or off, or change how often it runs',
+    usage: 'orca bot tidy-up set [--bot <name>] [--on|--off] [--every night|week] [--json]',
+    allowedFlags: [...GLOBAL_FLAGS, 'bot', 'on', 'off', 'every'],
+    notes: [
+      'Run from a bot’s chat it changes that bot; the chat shows what changed.',
+      'Turning it on counts from now: nights before it are not caught up.'
+    ]
   }
 ]
